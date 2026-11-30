@@ -25,8 +25,9 @@ def vector_report(values: list[float]) -> dict:
 def change_vector(values: list[float]) -> list[float]:
     result = np.asarray(values, dtype=float).copy()
     result[2:5] = REPLACE_WITH
-    result[1::2] = EVERY_SECOND
+    result[::2] = EVERY_SECOND
     return result.tolist()
+    
 def cap_above(values: list[float], limit: float) -> list[float]:
     arr = np.asarray(values, dtype=float)
     arr[arr > limit] = limit
