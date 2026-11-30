@@ -27,3 +27,13 @@ def change_vector(values: list[float]) -> list[float]:
     result[2:5] = REPLACE_WITH
     result[1::2] = EVERY_SECOND
     return result.tolist()
+def cap_above(values: list[float], limit: float) -> list[float]:
+    arr = np.asarray(values, dtype=float)
+    arr[arr > limit] = limit
+    return arr.tolist()
+
+
+def celsius_to_fahrenheit(values: list[float]) -> list[float]:
+    scale, offset = TO_FAHRENHEIT
+    return (np.asarray(values, dtype=float) * scale + offset).tolist()
+    
