@@ -52,3 +52,21 @@ for name, part in slices.items():
     print(f"{part}")
 print()
 
+
+print("Задание 5: изменение через срезы")
+print(f"  changed_hours =\n{changed_hours}")
+print(f"  исходный hours =\n{hours}  (не изменился благодаря .copy())")
+print(f"  changed_matrix =\n{changed_matrix}")
+print(f"  исходный matrix =\n{matrix}  (не изменился благодаря .copy())")
+print()
+
+numbers = np.arange(0, 12)
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+# reshape(3, 4) работает, потому что 3*4 == 12 == numbers.size.
+# reshape(5, 3) упал бы: 5*3 == 15 != 12, элементы нельзя разложить без остатка.
+print("Задание 6: изменение формы")
+print(f"  numbers.shape    = {numbers.shape}")
+print(f"  table.shape      = {table.shape}")
+print(f"  transposed.shape = {transposed.shape}")
